@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #0a0e1a;
+  --color-surface: #111827;
+  --color-surface2: #1a2235;
+  --color-border: #1e2d45;
+  --color-accent: #38bdf8;
+  --color-accent2: #818cf8;
+  --color-green: #34d399;
+  --color-orange: #fb923c;
+  --color-red: #f87171;
+  --color-text: #e2e8f0;
+  --color-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  margin: 0;
+  padding: 0;
+}
+
+@keyframes packet-flow {
+  0% { transform: translateX(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(var(--travel-x, 100px)) translateY(var(--travel-y, 0px)); opacity: 0; }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 8px var(--glow-color, #38bdf8), 0 0 20px var(--glow-color, #38bdf8); }
+  50% { box-shadow: 0 0 4px var(--glow-color, #38bdf8); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.packet {
+  animation: packet-flow 0.7s ease-in-out forwards;
+}
